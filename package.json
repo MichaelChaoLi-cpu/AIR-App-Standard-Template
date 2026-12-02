@@ -1,0 +1,17 @@
+{
+  "name": "air-app-standard-template",
+  "version": "0.1.0",
+  "description": "Install app-initialize and app-check for existing AIR or MiliFrame projects.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "air-app": "./bin/air-app.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  }
+}
