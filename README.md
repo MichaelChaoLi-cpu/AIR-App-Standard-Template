@@ -7,7 +7,7 @@ Add a standardized application workspace to an existing [AIR-Standard-Template (
 Use Node.js 18.3 or newer and run this command from the root of your existing project.
 
 ```bash
-npx --yes --package='github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' -- air-app --target .
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' --target .
 ```
 
 This command installs version `0.1.0` directly from GitHub. Both skills are installed under `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. An identical installation can be rerun. To replace an earlier installation, review your local copies, then add `--force` after `--target .`.
@@ -17,7 +17,7 @@ This command installs version `0.1.0` directly from GitHub. Both skills are inst
 Invoke `$app-initialize` in Codex or `/app-initialize` in Claude Code. The terminal command uses the same initializer.
 
 ```bash
-npx --yes --package='github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' -- air-app init --target .
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' init --target .
 ```
 
 Both routes create the same framework-neutral layout.
@@ -44,7 +44,7 @@ Initialization creates or updates an `air-app` block in each root `AGENTS.md` an
 Invoke `$app-check` in Codex or `/app-check` in Claude Code. The skill runs the automated check and reviews the available development changes for file ownership, framework exceptions, and the README instructions. Use the terminal command for the automated check alone.
 
 ```bash
-npx --yes --package='github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' -- air-app check --target .
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' check --target .
 ```
 
 The automated check is read-only. It checks the app structure, managed rules, and common local artifacts that are tracked or exposed to Git. `FAIL` returns a nonzero exit code for definite violations. `REVIEW` identifies paths that need context or reports when Git exclusions could not be verified. Give the skill the change list or Git baseline when reviewing a completed app change.
@@ -54,7 +54,7 @@ The automated check is read-only. It checks the app structure, managed rules, an
 Run `npm pack` in this repository. From the host project root, use the resulting tarball as the package source.
 
 ```bash
-npx --yes --package=/absolute/path/to/air-app-standard-template-0.1.0.tgz -- air-app --target .
+npx --yes 'file:/absolute/path/to/air-app-standard-template-0.1.0.tgz' --target .
 ```
 
-The same tarball works with `air-app init` and `air-app check`.
+To initialize or check the app with this tarball, add `init` or `check` before `--target .`.
