@@ -4,20 +4,26 @@ Add a standardized application workspace to an existing [AIR-Standard-Template (
 
 ## Install the skills
 
-Use Node.js 18.3 or newer and run this command from the root of your existing project.
+Use Node.js 18.3 or newer. From the root of your existing project, install the current release from the `version/latest` branch.
+
+```bash
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/latest' --target .
+```
+
+To pin the installation to version `0.1.0`, use its release branch.
 
 ```bash
 npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' --target .
 ```
 
-This command installs version `0.1.0` directly from GitHub. Both skills are installed under `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. An identical installation can be rerun. To replace an earlier installation, review your local copies, then add `--force` after `--target .`.
+Both skills are installed under `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. An identical installation can be rerun. To replace an earlier installation, review your local copies, then add `--force` after `--target .`.
 
 ## Initialize the app
 
 Invoke `$app-initialize` in Codex or `/app-initialize` in Claude Code. The terminal command uses the same initializer.
 
 ```bash
-npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' init --target .
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/latest' init --target .
 ```
 
 Both routes create the same framework-neutral layout.
@@ -44,7 +50,7 @@ Initialization creates or updates an `air-app` block in each root `AGENTS.md` an
 Invoke `$app-check` in Codex or `/app-check` in Claude Code. The skill runs the automated check and reviews the available development changes for file ownership, framework exceptions, and the README instructions. Use the terminal command for the automated check alone.
 
 ```bash
-npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' check --target .
+npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/latest' check --target .
 ```
 
 The automated check is read-only. It checks the app structure, managed rules, and common local artifacts that are tracked or exposed to Git. `FAIL` returns a nonzero exit code for definite violations. `REVIEW` identifies paths that need context or reports when Git exclusions could not be verified. Give the skill the change list or Git baseline when reviewing a completed app change.
