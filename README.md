@@ -1,6 +1,13 @@
 # AIR App Standard Template
 
-Add a standardized application workspace to an existing [AIR-Standard-Template (Nayoshi)](https://github.com/MichaelChaoLi-cpu/AIR-Standard-Template) or [MiliFrame](https://github.com/MichaelChaoLi-cpu/MiliFrame-Template) project. The add-on installs `app-initialize` and `app-check` for both Codex and Claude Code. Each skill has a terminal equivalent.
+Add a standardized application workspace to an existing [AIR-Standard-Template (Nayoshi)](https://github.com/MichaelChaoLi-cpu/AIR-Standard-Template) or [MiliFrame](https://github.com/MichaelChaoLi-cpu/MiliFrame-Template) project.
+
+## Skills
+
+| Skill | When to use it | Codex | Claude Code |
+| --- | --- | --- | --- |
+| `app-initialize` | Before development, create the standard `app/` layout and English README, and add app rules to `AGENTS.md` and `CLAUDE.md`. | `$app-initialize` | `/app-initialize` |
+| `app-check` | After development, run a read-only review of file placement, app rules, and local files that Git tracks or does not ignore. | `$app-check` | `/app-check` |
 
 ## Install the skills
 
@@ -14,7 +21,7 @@ This command installs version `0.1.0` directly from GitHub. Both skills are inst
 
 ## Initialize the app
 
-Invoke `$app-initialize` in Codex or `/app-initialize` in Claude Code. The terminal command uses the same initializer.
+To initialize from a terminal, run the following command.
 
 ```bash
 npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' init --target .
@@ -41,7 +48,7 @@ Initialization creates or updates an `air-app` block in each root `AGENTS.md` an
 
 ## Check after development
 
-Invoke `$app-check` in Codex or `/app-check` in Claude Code. The skill runs the automated check and reviews the available development changes for file ownership, framework exceptions, and the README instructions. Use the terminal command for the automated check alone.
+The skill reviews the available development changes for file ownership, framework exceptions, and README instructions. Use the terminal command for the automated check.
 
 ```bash
 npx --yes 'github:MichaelChaoLi-cpu/AIR-App-Standard-Template#version/0.1.0' check --target .
